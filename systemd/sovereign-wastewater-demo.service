@@ -1,0 +1,33 @@
+[Unit]
+Description=Sovereign Wastewater & Syndromic Surveillance Anomaly Detection Demo
+Documentation=https://github.com/your-org/Wastewater-Syndromic-Anomaly-Detection
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+
+# IMPORTANT: Update these paths if your checkout or user is different.
+# This file is intended to be installed as a *user* service on alexs-g15.
+WorkingDirectory=/home/ai-examples/Wastewater-Syndromic-Anomaly-Detection
+
+# Use the helper script (it handles build + start cleanly)
+ExecStart=/home/ai-examples/Wastewater-Syndromic-Anomaly-Detection/scripts/start-demo.sh
+
+# Restart policy
+Restart=on-failure
+RestartSec=5s
+
+# Nice logging in journalctl --user
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=wastewater-demo
+
+# Run under your user (adjust if needed)
+User=algolotl
+
+# Optional: give it a bit more memory headroom for the client-side demo data
+# Environment=NODE_OPTIONS="--max-old-space-size=512"
+
+[Install]
+WantedBy=default.target
