@@ -1,0 +1,279 @@
+@import "tailwindcss";
+
+:root {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+
+  /* Sovereign Public Health Theme — Calm Navy + Teal/Emerald */
+  --bg: #0b1320;
+  --bg-elev: #111c2e;
+  --bg-card: #16243a;
+  --bg-hover: #1e304f;
+
+  --text: #e2e8f0;
+  --text-muted: #94a3b8;
+  --text-dim: #64748b;
+
+  --border: #1e334f;
+  --border-strong: #2d4668;
+
+  /* Health-tech accent palette (calming, trustworthy) */
+  --accent: #14b8a6;      /* Teal */
+  --accent-2: #10b981;    /* Emerald */
+  --success: #22c55e;
+  --warning: #f59e0b;
+  --danger: #e11d48;      /* Muted rose for alerts */
+  --anomaly: #f43f5e;
+
+  /* Signal colours for charts */
+  --sig-wastewater: #14b8a6;
+  --sig-cases: #3b82f6;
+  --sig-ed: #8b5cf6;
+  --sig-pbs: #f59e0b;
+  --sig-ambulance: #ec4899;
+}
+
+@theme inline {
+  --color-background: var(--bg);
+  --color-foreground: var(--text);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+/* Base */
+body {
+  font-family: var(--font-geist-sans);
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* Professional health dashboard aesthetic */
+.section-title {
+  font-size: 1.75rem;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  font-weight: 600;
+}
+
+.subtle {
+  color: var(--text-muted);
+}
+
+/* Cards & surfaces */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.card-hover:hover {
+  border-color: var(--border-strong);
+  background: var(--bg-hover);
+}
+
+/* Buttons (match maritime reference quality) */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1.25rem;
+  border-radius: 8px;
+  font-weight: 500;
+  font-size: 0.9375rem;
+  transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #0b1320;
+  font-weight: 600;
+}
+
+.btn-primary:hover {
+  background: #5eead4;
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  background: transparent;
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+.btn-secondary:hover {
+  background: var(--bg-elev);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-muted);
+}
+
+.btn-ghost:hover {
+  background: var(--bg-elev);
+  color: var(--text);
+}
+
+.btn-sm {
+  padding: 0.375rem 0.875rem;
+  font-size: 0.8125rem;
+  border-radius: 6px;
+}
+
+/* Form controls */
+.input, .select {
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.9rem;
+  transition: border-color 0.15s;
+}
+
+.input:focus, .select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.1);
+}
+
+.slider {
+  accent-color: var(--accent);
+}
+
+/* Signal / anomaly badges */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.125rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+}
+
+.badge-low { background: rgba(34, 197, 94, 0.15); color: #4ade80; }
+.badge-medium { background: rgba(245, 158, 11, 0.15); color: #fbbf24; }
+.badge-high { background: rgba(225, 29, 72, 0.15); color: #fb7185; }
+
+.tag {
+  font-size: 0.6875rem;
+  padding: 1px 7px;
+  border-radius: 4px;
+  font-weight: 600;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+}
+
+.tag-regime { border-color: #14b8a6; color: #5eead4; }
+.tag-divergence { border-color: #3b82f6; color: #60a5fa; }
+.tag-surge { border-color: #8b5cf6; color: #a78bfa; }
+.tag-seasonal { border-color: #f59e0b; color: #fbbf24; }
+
+/* Feature attribution bars */
+.feature-bar {
+  height: 5px;
+  background: var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.feature-bar > div {
+  height: 100%;
+  background: linear-gradient(to right, var(--accent), var(--accent-2));
+  transition: width 0.3s ease;
+}
+
+/* Charts */
+.recharts-cartesian-grid line {
+  stroke: #1e334f;
+}
+
+.recharts-tooltip-content {
+  background: var(--bg-card) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 8px;
+}
+
+/* Time scrubber */
+.scrubber {
+  position: relative;
+  height: 6px;
+  background: var(--bg-elev);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.scrubber > .track {
+  position: absolute;
+  height: 6px;
+  background: var(--accent);
+  border-radius: 999px;
+  transition: width 0.05s linear;
+}
+
+.scrubber-handle {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 16px;
+  height: 16px;
+  background: white;
+  border-radius: 999px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.3), 0 0 0 3px rgba(20,184,166,0.3);
+  cursor: grab;
+}
+
+/* Tables */
+.data-table th {
+  font-weight: 500;
+  color: var(--text-muted);
+  text-align: left;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.data-table td {
+  padding: 0.5rem 0.75rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.875rem;
+  font-family: var(--font-geist-mono);
+}
+
+/* Scroll */
+.scroll-thin::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.scroll-thin::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 3px;
+}
+
+/* Focus states */
+a:focus-visible, button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Hero subtle signal visualisation */
+.hero-signal {
+  opacity: 0.35;
+}
+
+/* Small demo cards */
+.anomaly-card {
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+.anomaly-card:hover {
+  transform: translateY(-1px);
+  border-color: var(--accent);
+}
